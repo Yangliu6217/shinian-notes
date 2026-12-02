@@ -1,0 +1,70 @@
+/* Shared reading and interaction rules. Theme files own palette and character. */
+:root{--focus-ring:#8b421f;--muted:#746b5e;--control-height:34px}
+:root[data-theme="forest"]{--muted:#526b5e;--focus-ring:#25634f}
+:root[data-theme="ink"]{--muted:#595953;--focus-ring:#171717}
+:root[data-theme="night"]{--muted:#a9b9c9;--focus-ring:#69d5e6}
+:root[data-theme="electric"]{--muted:#4f5684;--focus-ring:#2435aa}
+:root[data-theme="berry"]{--muted:#70516b;--focus-ring:#7626bc}
+:root[data-theme] .text-block{font-size:16px;line-height:1.85;color:var(--ink)}
+:root[data-theme] .text-block:focus{color:var(--ink)}
+:root[data-theme] .document{padding-top:32px;padding-bottom:28px}
+:root[data-theme] .document-meta{font-size:11px;letter-spacing:.3px;margin-bottom:14px;color:var(--muted)}
+:root[data-theme] .note-tags{margin-top:12px;margin-bottom:25px;gap:8px}
+:root[data-theme] .note-tag{font-size:12px;padding:5px 8px;line-height:1.5}
+:root[data-theme] .note-tag button{width:20px;height:20px;font-size:16px;color:inherit;border-radius:3px}
+:root[data-theme] .note-tag button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+:root[data-theme] .note-tags input{font-size:12px;min-height:30px;width:125px;color:var(--ink)}
+:root[data-theme] .note-tags input::placeholder{color:var(--muted)}
+:root[data-theme] .format-toolbar{padding:5px 24px;gap:8px}
+:root[data-theme] .format-button{min-height:32px;font-size:12px;padding:5px 10px}
+:root[data-theme] .format-button[aria-pressed="true"]{box-shadow:inset 0 -2px 0 currentColor}
+:root[data-theme] .format-hint{font-size:12px;color:var(--muted)}
+:root[data-theme] .icon-button{min-width:34px;height:34px}
+:root[data-theme] .icon-button.active{box-shadow:inset 0 -2px 0 currentColor}
+:root[data-theme] .save-status{font-size:12px;color:var(--muted);gap:6px}
+:root[data-theme] .save-status.error{color:var(--accent)}
+:root[data-theme] .image-caption{font-size:12px;line-height:1.8;color:var(--muted);min-height:28px}
+:root[data-theme] .image-caption::placeholder{color:var(--muted)}
+:root[data-theme] .editor-footer{font-size:11px;color:var(--muted);letter-spacing:0}
+:root[data-theme] .card-title{font-size:15px;line-height:1.6}
+:root[data-theme] .card-excerpt{font-size:13px;line-height:1.7;height:44px;color:var(--muted)}
+:root[data-theme] .card-footer{font-size:11px;color:var(--muted)}
+:root[data-theme] .card-tag{font-size:11px}
+:root[data-theme] .note-card{padding-top:15px;padding-bottom:15px}
+:root[data-theme] .nav-item{font-size:14px}
+:root[data-theme] .tag-nav{font-size:13px}
+:root[data-theme] .list-head,:root[data-theme] .list-head select{font-size:12px}
+:root[data-theme] .section-label,:root[data-theme] .local-status{font-size:11px;letter-spacing:.3px}
+:root[data-theme] .inline-add{font-size:13px;color:var(--accent)}
+:root[data-theme] .inline-add span{font-size:12px;color:var(--muted)}
+:root[data-theme] .document-end{margin-top:24px}
+:root[data-theme] :is(.theme-name,.settings-label h3,.backup-action b){font-size:14px}
+:root[data-theme] :is(.theme-description,.settings-label>span,.backup-action small,.dialog-intro,.tag-picker-hint,.tag-picker-empty){font-size:12px;line-height:1.7;color:var(--muted)}
+:root[data-theme] :is(.dialog-intro,.confirm-dialog p){font-size:14px}
+:root[data-theme] #tagOptions button{font-size:13px;min-height:34px}
+:root[data-theme] :is(.data-location code,.data-location>span,.data-location button,.version){font-size:11px;color:var(--muted)}
+:root[data-theme] :is(.trash-banner,.trash-banner button){font-size:12px}
+:root[data-theme] .search-wrap input{font-size:14px}
+:root[data-theme] :is(button,input,textarea,select,[contenteditable="true"]):focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+:root[data-theme] .rich-text:focus-visible{outline-offset:7px;border-radius:2px}
+:root[data-theme] .title-input:focus-visible{outline-offset:5px}
+:root[data-theme] .search-wrap:focus-within{box-shadow:0 0 0 2px var(--focus-ring)}
+:root:is([data-theme="electric"],[data-theme="berry"]) .rail :is(button,input):focus-visible{outline-color:var(--vivid-hot)}
+:root[data-theme="ink"] .rail :is(button,input):focus-visible{outline-color:#f2e766}
+button:disabled{opacity:.5;box-shadow:none!important}
+:root[data-theme] body.compact-mode .document{padding:20px 18px 22px}
+:root[data-theme] body.compact-mode .text-block{font-size:15px;line-height:1.85}
+:root[data-theme] body.compact-mode .note-tags{margin-top:10px;margin-bottom:19px;gap:6px}
+:root[data-theme] body.compact-mode .note-tag{font-size:11px;padding:3px 6px}
+:root[data-theme] body.compact-mode .note-tags input{font-size:12px;min-height:28px}
+:root[data-theme] body.compact-mode .format-toolbar{padding:4px 12px}
+:root[data-theme] body.compact-mode .editor-toolbar{padding:7px 12px;min-height:50px}
+:root[data-theme] body.compact-mode .save-status{display:flex;margin-right:2px;font-size:11px;gap:4px}
+:root[data-theme] body.compact-mode .compact-back{margin-right:0}
+:root[data-theme] body.compact-mode .editor-actions{margin-left:auto;gap:3px}
+:root[data-theme] body.compact-mode .editor-actions .icon-button{min-width:31px;width:31px;height:32px}
+:root[data-theme] body.compact-mode .document-meta{font-size:11px;margin-bottom:11px}
+:root[data-theme] body.compact-mode .title-input{font-size:25px}
+:root[data-theme] body.compact-mode .image-caption{font-size:12px}
+:root[data-theme] body.compact-mode .editor-footer{font-size:11px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

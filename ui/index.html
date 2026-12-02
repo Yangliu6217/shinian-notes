@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' shinian-media: data:; font-src 'self'; connect-src 'none';">
+  <title>拾念 · 本地图文笔记</title>
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="edition.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24"><svg
+  class="lucide lucide-notebook-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><svg
+  class="lucide lucide-layout-grid"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><svg
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><svg
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><svg
+  class="lucide lucide-image"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><svg
+  class="lucide lucide-ellipsis"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><svg
+  class="lucide lucide-trash-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 6h18" />
+  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+  <line x1="10" x2="10" y1="11" y2="17" />
+  <line x1="14" x2="14" y1="11" y2="17" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><svg
+  class="lucide lucide-folder-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><svg
+  class="lucide lucide-download"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" /></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><svg
+  class="lucide lucide-upload"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="17 8 12 3 7 8" />
+  <line x1="12" x2="12" y1="3" y2="15" /></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><svg
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><svg
+  class="lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><svg
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><svg
+  class="lucide lucide-rotate-ccw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><svg
+  class="lucide lucide-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 17v5" />
+  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol>
+    <symbol id="i-compact" viewBox="0 0 24 24"><svg
+  class="lucide lucide-picture-in-picture-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4" />
+  <rect width="10" height="7" x="12" y="13" rx="2" /></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><svg
+  class="lucide lucide-panels-top-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M9 21V9" /></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><svg
+  class="lucide lucide-settings"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+  <circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><svg
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><svg
+  class="lucide lucide-scan-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" /></symbol>
+    <symbol id="i-exitFocus" viewBox="0 0 24 24"><svg
+  class="lucide lucide-scan"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" /></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><svg
+  class="lucide lucide-maximize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
+    <symbol id="i-exitFullscreen" viewBox="0 0 24 24"><svg
+  class="lucide lucide-minimize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+  <path d="M16 21v-3a2 2 0 0 1 2-2h3" /></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><svg
+  class="lucide lucide-list-filter"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 6h18" />
+  <path d="M7 12h10" />
+  <path d="M10 18h4" /></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><svg
+  class="lucide lucide-tag"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><svg
+  class="lucide lucide-minus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" /></symbol>
+    <symbol id="i-bold" viewBox="0 0 24 24"><svg
+  class="lucide lucide-bold"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" /></symbol>
+    <symbol id="i-italic" viewBox="0 0 24 24"><svg
+  class="lucide lucide-italic"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="19" x2="10" y1="4" y2="4" />
+  <line x1="14" x2="5" y1="20" y2="20" />
+  <line x1="15" x2="9" y1="4" y2="20" /></symbol>
+    <symbol id="i-underline" viewBox="0 0 24 24"><svg
+  class="lucide lucide-underline"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 4v6a6 6 0 0 0 12 0V4" />
+  <line x1="4" x2="20" y1="20" y2="20" /></symbol>
+    <symbol id="i-strikeThrough" viewBox="0 0 24 24"><svg
+  class="lucide lucide-strikethrough"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 4H9a3 3 0 0 0-2.83 4" />
+  <path d="M14 12a4 4 0 0 1 0 8H6" />
+  <line x1="4" x2="20" y1="12" y2="12" /></symbol>
+    <symbol id="i-insertOrderedList" viewBox="0 0 24 24"><svg
+  class="lucide lucide-list-ordered"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12h11" />
+  <path d="M10 18h11" />
+  <path d="M10 6h11" />
+  <path d="M4 10h2" />
+  <path d="M4 6h1v4" />
+  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" /></symbol>
+    <symbol id="i-insertUnorderedList" viewBox="0 0 24 24"><svg
+  class="lucide lucide-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12h.01" />
+  <path d="M3 18h.01" />
+  <path d="M3 6h.01" />
+  <path d="M8 12h13" />
+  <path d="M8 18h13" />
+  <path d="M8 6h13" /></symbol>
+    <symbol id="i-task" viewBox="0 0 24 24"><svg
+  class="lucide lucide-list-checks"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" />
+  <path d="M13 6h8" />
+  <path d="M13 12h8" />
+  <path d="M13 18h8" /></symbol>
+    <symbol id="i-BLOCKQUOTE" viewBox="0 0 24 24"><svg
+  class="lucide lucide-quote"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></symbol>
+    <symbol id="i-PRE" viewBox="0 0 24 24"><svg
+  class="lucide lucide-code-xml"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></symbol>
+    <symbol id="i-createLink" viewBox="0 0 24 24"><svg
+  class="lucide lucide-link"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><svg
+  class="lucide lucide-undo-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><svg
+  class="lucide lucide-redo-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 14 5-5-5-5" />
+  <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol>
+  </svg>
+  <div class="native-caption" aria-hidden="true"><span>拾念</span></div>
+  <div class="app" id="app">
+    <aside class="rail" id="navigationPane" aria-label="资料库导航">
+      <div class="brand"><div class="brand-icon"><svg><use href="#i-book"/></svg></div><div><h1>拾念<span>SHINIAN</span></h1></div></div>
+      <p class="brand-sub">让思绪有所归处。</p>
+      <nav class="navigation" aria-label="笔记资料库">
+        <button class="nav-item active" data-view="all" title="所有笔记" aria-label="所有笔记"><svg><use href="#i-grid"/></svg><span>所有笔记</span><b id="allCount">0</b></button>
+        <button class="nav-item" data-view="favorites" title="我的收藏" aria-label="我的收藏"><svg><use href="#i-star"/></svg><span>我的收藏</span><b id="favCount">0</b></button>
+      </nav>
+      <div class="tag-section"><button class="tag-shortcut icon-button" type="button" data-panel-trigger="filterPanel" aria-expanded="false" aria-label="筛选标签" title="筛选标签"><svg aria-hidden="true"><use href="#i-tag"/></svg></button><div class="section-label">主题标签<span id="tagCount"></span></div><div id="tagList"></div><p id="tagHint" class="tag-hint">给笔记加上标签，<br>让相似的想法慢慢聚在一起。</p></div>
+      <div class="rail-bottom">
+        <button class="nav-item subtle" data-view="trash" title="最近删除" aria-label="最近删除"><svg><use href="#i-trash"/></svg><span>最近删除</span><b id="trashCount">0</b></button>
+        <button class="backup-button" id="backupButton" title="设置与备份" aria-label="设置与备份"><svg><use href="#i-folder"/></svg><span>设置与备份</span><svg class="small"><use href="#i-arrow"/></svg></button>
+        <div class="local-status"><span></span>只在这台电脑，安心保存</div>
+      </div>
+    </aside>
+    <div class="splitter navigation-split" id="navigationSplit" role="separator" aria-label="导航栏宽度" aria-orientation="vertical" aria-controls="navigationPane" tabindex="0"></div>
+    <main class="workspace">
+      <header class="workspace-head"><div class="head-title"><h2 id="viewTitle">所有笔记 <span id="viewCount">0 篇</span></h2></div><div class="window-actions"><button class="icon-button window-tool settings-tool" id="settingsButton" title="设置与备份" aria-label="设置与备份"><svg><use href="#i-settings"/></svg></button><button class="icon-button window-tool" id="alwaysOnTop" title="始终置顶" aria-label="始终置顶" aria-pressed="false"><svg><use href="#i-pin"/></svg><span class="tool-label">置顶</span></button><button class="icon-button window-tool" id="compactToggle" title="切换小窗" aria-label="切换小窗" aria-pressed="false"><svg><use href="#i-compact"/></svg><span class="tool-label">小窗</span></button><button class="primary" id="newNote" aria-label="新建笔记" title="新建笔记（Ctrl+N）"><svg><use href="#i-plus"/></svg><span class="button-label">新建笔记</span><kbd>Ctrl N</kbd></button></div></header>
+      <section class="library" id="libraryPane" aria-label="笔记列表">
+        <div class="search-wrap"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="搜索笔记…" aria-label="搜索笔记" autocomplete="off"><kbd>Ctrl K</kbd></div>
+        <div class="list-head"><span id="listLabel" role="status"></span><button type="button" class="icon-button" id="clearSearch" title="清除搜索" aria-label="清除搜索" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button><button class="icon-button" id="filterButton" type="button" data-panel-trigger="filterPanel" aria-expanded="false" aria-label="排序与筛选" title="排序与筛选"><svg aria-hidden="true"><use href="#i-filter"/></svg></button></div>
+        <div id="activeFilters" class="active-filters" hidden></div>
+        <div id="notesList" class="notes-list" role="region" aria-label="笔记搜索结果"></div>
+
+      </section>
+      <div class="splitter library-split" id="librarySplit" role="separator" aria-label="列表宽度" aria-orientation="vertical" aria-controls="libraryPane" tabindex="0"></div>
+      <section class="editor-panel" id="editorPanel" aria-label="笔记编辑区">
+        <div class="editor-toolbar"><button class="icon-button compact-back" id="compactBack" title="返回笔记列表" aria-label="返回笔记列表"><svg aria-hidden="true"><use href="#i-back"/></svg><span>返回列表</span></button><div class="document-kind"><span class="small-dot"></span><span id="documentKind">图文笔记</span></div><div class="editor-actions"><button class="focus-exit" id="focusExit" type="button" title="退出专注写作（Esc）"><svg aria-hidden="true"><use href="#i-exitFocus"/></svg>退出专注</button><span id="saveStatus" class="save-status" role="status"><span></span>已保存</span><button class="icon-button" id="favorite" aria-pressed="false" title="收藏笔记" aria-label="收藏笔记"><svg><use href="#i-star"/></svg></button><button class="icon-button" id="addImageTop" title="插入图片" aria-label="插入图片"><svg><use href="#i-image"/></svg></button><button class="icon-button" id="focusToggle" aria-label="专注写作" aria-pressed="false" title="专注写作（Ctrl+Shift+F）"><svg aria-hidden="true"><use href="#i-focus"/></svg></button><div class="more-wrap"><button class="icon-button" id="moreButton" data-panel-trigger="moreMenu" title="笔记操作" aria-label="更多操作" aria-expanded="false"><svg><use href="#i-more"/></svg></button></div></div></div>
+        <div class="format-toolbar" role="group" aria-label="正文格式"><label class="format-style-label"><span class="sr-only">段落样式</span><select id="paragraphStyle"><option value="P">正文</option><option value="H1">标题 1</option><option value="H2">标题 2</option><option value="H3">标题 3</option></select></label><div class="format-group"><button class="format-button" id="formatBold" data-format="bold" type="button" title="加粗（Ctrl+B）" aria-label="加粗（Ctrl+B）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bold"/></svg></button><button class="format-button" id="formatItalic" data-format="italic" type="button" title="斜体（Ctrl+I）" aria-label="斜体（Ctrl+I）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-italic"/></svg></button><button class="format-button" id="formatUnderline" data-format="underline" type="button" title="下划线（Ctrl+U）" aria-label="下划线（Ctrl+U）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-underline"/></svg></button><button class="format-button" id="formatStrike" data-format="strikeThrough" type="button" title="删除线" aria-label="删除线" aria-pressed="false"><svg aria-hidden="true"><use href="#i-strikeThrough"/></svg></button></div><div class="format-group"><button class="format-button" id="formatNumbered" data-format="insertOrderedList" type="button" title="有序列表（Ctrl+Shift+7）" aria-label="有序列表（Ctrl+Shift+7）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-insertOrderedList"/></svg></button><button class="format-button" id="formatBullet" data-format="insertUnorderedList" type="button" title="无序列表（Ctrl+Shift+8）" aria-label="无序列表（Ctrl+Shift+8）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-insertUnorderedList"/></svg></button><button class="format-button" id="formatTask" data-format="task" type="button" title="待办清单" aria-label="待办清单" aria-pressed="false"><svg aria-hidden="true"><use href="#i-task"/></svg></button></div><div class="format-group"><button class="format-button" id="formatQuote" data-format="BLOCKQUOTE" type="button" title="引用块" aria-label="引用块" aria-pressed="false"><svg aria-hidden="true"><use href="#i-BLOCKQUOTE"/></svg></button><button class="format-button" id="formatCode" data-format="PRE" type="button" title="代码块" aria-label="代码块" aria-pressed="false"><svg aria-hidden="true"><use href="#i-PRE"/></svg></button><button class="format-button" id="formatLink" data-format="createLink" type="button" title="插入链接" aria-label="插入链接" aria-pressed="false"><svg aria-hidden="true"><use href="#i-createLink"/></svg></button></div><div class="format-group history-group"><button class="format-button" data-format="undo" title="撤销（Ctrl+Z）" aria-label="撤销"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><button class="format-button" data-format="redo" title="重做（Ctrl+Y）" aria-label="重做"><svg aria-hidden="true"><use href="#i-redo"/></svg></button></div><button class="format-button format-image" type="button" data-proxy="addImageTop" aria-label="插入图片" title="插入图片（也可 Ctrl+V 粘贴）"><svg aria-hidden="true"><use href="#i-image"/></svg></button><button class="icon-button" type="button" id="formatMore" data-panel-trigger="formatPanel" title="更多格式" aria-label="更多格式" aria-expanded="false"><svg aria-hidden="true"><use href="#i-more"/></svg></button></div>
+        <div class="document-scroll" id="documentScroll">
+          <article id="document" class="document" hidden>
+            <div class="document-meta"><span id="noteDate"></span><span class="meta-line"></span><span id="noteType">一篇笔记</span></div>
+            <textarea id="title" class="title-input" rows="1" placeholder="给这篇笔记一个标题" aria-label="笔记标题" maxlength="200" spellcheck="false"></textarea>
+            <div class="note-tags"><div id="noteTags"></div><input id="tagInput" maxlength="120" role="combobox" aria-controls="tagOptions" aria-expanded="false" aria-autocomplete="list" aria-label="添加标签" placeholder="＋ 添加标签"></div>
+            <div id="trashBanner" class="trash-banner" hidden><span>这篇笔记在最近删除中。</span><div class="trash-actions"><button id="restoreNote"><svg><use href="#i-restore"/></svg>恢复笔记</button><button id="permanentDeleteNote" class="danger-button"><svg><use href="#i-trash"/></svg>彻底删除</button></div></div>
+            <div id="blocks" class="blocks"></div>
+            <button id="addImageBottom" class="inline-add"><svg><use href="#i-image"/></svg>添加照片<span>Ctrl+V 粘贴，或拖入窗口</span></button>
+            <div class="document-end"><span></span><svg><use href="#i-book"/></svg><span></span></div>
+          </article>
+          <div id="emptyEditor" class="empty-editor"><div class="empty-illustration"><svg aria-hidden="true"><use href="#i-book"/></svg></div><h3>给一个想法，留一页纸。</h3><p>选择一篇笔记继续阅读，<br>或新建一篇；照片可以直接粘贴或拖入。</p><button class="primary" id="emptyNew"><svg><use href="#i-plus"/></svg>写下第一笔</button></div>
+        </div>
+        <footer class="editor-footer"><span id="wordCount">0 字</span><span id="editorHint">Ctrl+Shift+F 专注写作</span></footer>
+      </section>
+      <div id="dropOverlay" class="drop-overlay" hidden><svg><use href="#i-image"/></svg><h3>把照片拖进窗口</h3><p>松开即可插入当前笔记，也可以按 Ctrl+V 粘贴。</p></div>
+    </main>
+  </div>
+  <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+<dialog id="backupDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+<header class="dialog-header"><button id="settingsBack" type="button" class="icon-button" aria-label="返回设置分类"><svg aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="settingsTitle">设置与备份</h2><button class="icon-button close-dialog" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+<div class="settings-layout"><nav class="settings-nav" aria-label="设置分类"><button type="button" data-settings-tab="appearance" aria-controls="settings-appearance" aria-pressed="true">外观主题</button><button type="button" data-settings-tab="editor" aria-controls="settings-editor" aria-pressed="false">编辑器偏好</button><button type="button" data-settings-tab="window" aria-controls="settings-window" aria-pressed="false">窗口行为</button><button type="button" data-settings-tab="shortcuts" aria-controls="settings-shortcuts" aria-pressed="false">快捷键</button><button type="button" data-settings-tab="data" aria-controls="settings-data" aria-pressed="false">数据与备份</button><button type="button" data-settings-tab="about" aria-controls="settings-about" aria-pressed="false">关于拾念</button></nav><div class="settings-scroll"><section id="settings-appearance" data-settings-panel="appearance"><h3>外观主题</h3><p class="muted">切换后立即应用。</p><label class="setting-row"><span>列表密度</span><select id="prefDensity" data-preference="density"><option value="standard">标准</option><option value="compact">紧凑</option></select></label><label class="setting-row"><span>按时间分组</span><select data-preference="timeGrouping"><option value="off">不分组</option><option value="on">按日期和月份</option></select></label><div class="theme-choices" id="themeChoices"><button class="theme-choice" data-theme-choice="paper" aria-pressed="true"><span class="theme-preview preview-paper" aria-hidden="true"><span class="preview-rail"></span><span class="preview-list"></span><span class="preview-page"><i></i><i></i><i></i></span></span><span class="theme-name">暖纸<svg class="theme-check"><use href="#i-check"/></svg></span><span class="theme-description">米白纸页 · 温暖手记</span></button><button class="theme-choice" data-theme-choice="forest" aria-pressed="false"><span class="theme-preview preview-forest" aria-hidden="true"><span class="preview-rail"></span><span class="preview-list"></span><span class="preview-page"><i></i><i></i><i></i></span></span><span class="theme-name">雾林<svg class="theme-check"><use href="#i-check"/></svg></span><span class="theme-description">清浅灰绿 · 安静专注</span></button><button class="theme-choice" data-theme-choice="ink" aria-pressed="false"><span class="theme-preview preview-ink" aria-hidden="true"><span class="preview-rail"></span><span class="preview-list"></span><span class="preview-page"><i></i><i></i><i></i></span></span><span class="theme-name">墨白<svg class="theme-check"><use href="#i-check"/></svg></span><span class="theme-description">黑白鲜明 · 柠黄点睛</span></button><button class="theme-choice" data-theme-choice="night" aria-pressed="false"><span class="theme-preview preview-night" aria-hidden="true"><span class="preview-rail"></span><span class="preview-list"></span><span class="preview-page"><i></i><i></i><i></i></span></span><span class="theme-name">夜航<svg class="theme-check"><use href="#i-check"/></svg></span><span class="theme-description">深蓝亮白 · 冰蓝微光</span></button><button class="theme-choice" data-theme-choice="electric" aria-pressed="false"><span class="theme-preview preview-electric" aria-hidden="true"><span class="preview-rail"></span><span class="preview-list"></span><span class="preview-page"><i></i><i></i><i></i></span></span><span class="theme-name">电光蓝<svg class="theme-check"><use href="#i-check"/></svg></span><span class="theme-description">深蓝字色 · 浅青柠选中</span></button><button class="theme-choice" data-theme-choice="berry" aria-pressed="false"><span class="theme-preview preview-berry" aria-hidden="true"><span class="preview-rail"></span><span class="preview-list"></span><span class="preview-page"><i></i><i></i><i></i></span></span><span class="theme-name">莓紫橙<svg class="theme-check"><use href="#i-check"/></svg></span><span class="theme-description">莓紫字色 · 柔橙选中</span></button></div></section><section id="settings-editor" data-settings-panel="editor" hidden><h3>编辑器偏好</h3><p class="muted">调整笔记的阅读节奏。</p><label class="setting-row"><span>正文字号</span><select id="prefFont" data-preference="editorFont"><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option></select></label><label class="setting-row"><span>正文行高</span><select data-preference="documentLeading"><option value="1.65">紧凑</option><option value="1.75">标准</option><option value="1.9">舒展</option></select></label><label class="setting-row"><span>阅读布局</span><select data-preference="readingWidth"><option value="640">专注</option><option value="720">标准</option><option value="840">全宽</option></select></label><div class="type-preview"><span class="muted">实时排版预览</span><h4>留下一页，慢慢积累</h4><p>一段可以继续写的文字。 The next page starts here.</p><p>让想法有自己的阅读节奏。</p></div></section><section id="settings-window" data-settings-panel="window" hidden><h3>窗口行为</h3><label class="setting-row"><span>界面缩放</span><select id="prefZoom" data-preference="uiZoom"><option value="0.9">90%</option><option value="1">100%</option><option value="1.1">110%</option><option value="1.25">125%</option></select></label><div class="setting-row"><span>在其他应用上方显示</span><button id="settingsPin" class="secondary" aria-pressed="false">始终置顶</button></div><div class="setting-row"><span>切换窄幅窗口</span><button id="settingsCompact" class="secondary" aria-pressed="false">小窗模式</button></div></section><section id="settings-shortcuts" data-settings-panel="shortcuts" hidden><h3>快捷键</h3><p id="quickKeyState" class="muted"></p><dl class="shortcut-list"><div><dt>新建笔记</dt><dd>Ctrl+N</dd></div><div><dt>搜索</dt><dd>Ctrl+K</dd></div><div><dt>立即保存</dt><dd>Ctrl+S</dd></div><div><dt>粗体 / 斜体 / 下划线</dt><dd>Ctrl+B / I / U</dd></div><div><dt>有序 / 无序列表</dt><dd>Ctrl+Shift+7 / 8</dd></div><div><dt>撤销 / 重做</dt><dd>Ctrl+Z / Y</dd></div><div><dt>专注写作</dt><dd>Ctrl+Shift+F</dd></div></dl><p class="muted">在行首输入 #、##、###、-、1.、[]、&gt; 或三个反引号，再按空格应用格式。</p></section><section id="settings-data" data-settings-panel="data" hidden><h3>数据与备份</h3><p class="muted" id="autoBackupState"></p><div class="backup-stats"><div><b id="backupNotes">0</b><span>篇笔记</span></div><div><svg><use href="#i-check"/></svg><span>离线保存</span></div></div><button id="exportBackup" class="backup-action"><span class="action-icon"><svg><use href="#i-down"/></svg></span><span><b>导出完整备份</b><small>包含所有笔记、照片与标签</small></span><svg><use href="#i-arrow"/></svg></button><button id="importBackup" class="backup-action"><span class="action-icon soft"><svg><use href="#i-up"/></svg></span><span><b>导入备份</b><small>与现有资料合并，保留较新的笔记版本</small></span><svg><use href="#i-arrow"/></svg></button><div class="data-location"><span>本地资料位置</span><code id="dataLocation"></code><button id="openLibrary">在文件夹中查看 <svg><use href="#i-arrow"/></svg></button></div></section><section id="settings-about" data-settings-panel="about" hidden><h3>关于拾念</h3><p>拾念 SHINIAN <span id="appVersion">3.0.0</span></p><p class="muted">适合记录灵感与学习资料的本地图文笔记。</p></section></div></div></dialog>
+  <dialog id="deleteDialog" class="confirm-dialog"><div class="dialog-header"><h2>暂时收起这篇笔记？</h2><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><p>笔记和照片会移到「最近删除」，<br>你随时可以恢复。</p><div class="confirm-actions"><button class="secondary close-dialog">取消</button><button class="primary" id="confirmDelete">移到最近删除</button></div></dialog>
+  <dialog id="permanentDeleteDialog" class="confirm-dialog" aria-labelledby="permanentDeleteHeading" aria-describedby="permanentDeleteDescription"><div class="dialog-header"><h2 id="permanentDeleteHeading">彻底删除这篇笔记？</h2><button class="icon-button close-dialog" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><p id="permanentDeleteDescription">将永久删除「<strong id="permanentDeleteTitle"></strong>」及仅属于它的照片。<br>此操作无法撤销，删除后不能恢复。</p><div class="confirm-actions"><button id="cancelPermanentDelete" class="secondary close-dialog" autofocus>取消</button><button class="primary danger-button" id="confirmPermanentDelete">彻底删除</button></div></dialog>
+  <dialog id="lightbox" class="lightbox"><button class="icon-button close-dialog" aria-label="关闭图片"><svg><use href="#i-close"/></svg></button><div class="zoom-view"><img id="lightboxImage" alt="笔记照片"></div><p id="lightboxCaption"></p><div class="lightbox-zoom"><button class="secondary" id="zoomOut" aria-label="缩小图片"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><output id="imageScale">适合窗口</output><button class="secondary" id="zoomIn" aria-label="放大图片"><svg aria-hidden="true"><use href="#i-plus"/></svg></button><button class="secondary" id="zoomReset">适合窗口</button></div></dialog>
+  <div id="tagPicker" class="tag-picker" popover="manual"><p class="tag-picker-heading">选择已有标签</p><div id="tagOptions" role="listbox" aria-label="已有标签"></div><p class="tag-picker-hint">也可以输入新标签，按回车添加</p></div>
+  <div id="formatPanel" class="command-panel" popover="manual" role="group" aria-label="更多格式"><button type="button" data-format="bold"><svg aria-hidden="true"><use href="#i-bold"/></svg><span>加粗</span><kbd>Ctrl+B</kbd></button><button type="button" data-format="italic"><svg aria-hidden="true"><use href="#i-italic"/></svg><span>斜体</span><kbd>Ctrl+I</kbd></button><button type="button" data-format="underline"><svg aria-hidden="true"><use href="#i-underline"/></svg><span>下划线</span><kbd>Ctrl+U</kbd></button><button type="button" data-format="strikeThrough"><svg aria-hidden="true"><use href="#i-strikeThrough"/></svg><span>删除线</span></button><button type="button" data-format="insertOrderedList"><svg aria-hidden="true"><use href="#i-insertOrderedList"/></svg><span>有序列表</span><kbd>Ctrl+Shift+7</kbd></button><button type="button" data-format="insertUnorderedList"><svg aria-hidden="true"><use href="#i-insertUnorderedList"/></svg><span>无序列表</span><kbd>Ctrl+Shift+8</kbd></button><button type="button" data-format="task"><svg aria-hidden="true"><use href="#i-task"/></svg><span>待办清单</span></button><button type="button" data-format="BLOCKQUOTE"><svg aria-hidden="true"><use href="#i-BLOCKQUOTE"/></svg><span>引用块</span></button><button type="button" data-format="PRE"><svg aria-hidden="true"><use href="#i-PRE"/></svg><span>代码块</span></button><button type="button" data-format="createLink"><svg aria-hidden="true"><use href="#i-createLink"/></svg><span>插入链接</span></button><button type="button" data-format="undo"><svg aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span><kbd>Ctrl+Z</kbd></button><button type="button" data-format="redo"><svg aria-hidden="true"><use href="#i-redo"/></svg><span>重做</span><kbd>Ctrl+Y</kbd></button></div><div id="moreMenu" class="command-panel" popover="manual" role="group" aria-label="笔记操作"><button type="button" class="narrow-command" data-proxy="focusToggle"><svg aria-hidden="true"><use href="#i-focus"/></svg><span>专注写作</span></button><button type="button" class="narrow-command" data-proxy="alwaysOnTop"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>切换置顶</span></button><button type="button" class="narrow-command" data-proxy="compactToggle"><svg aria-hidden="true"><use href="#i-compact"/></svg><span>切换窗口大小</span></button><button type="button" id="fullscreenToggle"><svg aria-hidden="true"><use href="#i-fullscreen"/></svg><span>全屏切换 · F11</span></button><button type="button" class="narrow-command" data-proxy="settingsButton"><svg aria-hidden="true"><use href="#i-settings"/></svg><span>设置与备份</span></button><button type="button" id="deleteNote" class="danger-button"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>移到最近删除</span></button></div><div id="filterPanel" class="command-panel" popover="manual" role="group" aria-label="排序与筛选"><label>排序<select id="sort" aria-label="笔记排序"><option value="updated">最近更新</option><option value="created">最近创建</option><option value="title">标题</option></select></label><label>范围<select id="viewFilter" aria-label="筛选笔记"><option value="all">全部笔记</option><option value="favorites">收藏</option><option value="photos">含图片</option><option value="trash">最近删除</option></select></label><label>标签<select id="tagFilter" aria-label="筛选标签"><option value="">全部标签</option></select></label></div>
+  <div id="floatingFormat" class="floating-format" role="group" aria-label="选中文字格式" hidden><button class="format-button" id="formatBoldFloat" data-format="bold" type="button" title="加粗（Ctrl+B）" aria-label="加粗（Ctrl+B）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bold"/></svg></button><button class="format-button" id="formatItalicFloat" data-format="italic" type="button" title="斜体（Ctrl+I）" aria-label="斜体（Ctrl+I）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-italic"/></svg></button><button class="format-button" id="formatUnderlineFloat" data-format="underline" type="button" title="下划线（Ctrl+U）" aria-label="下划线（Ctrl+U）" aria-pressed="false"><svg aria-hidden="true"><use href="#i-underline"/></svg></button><button class="format-button" id="formatStrikeFloat" data-format="strikeThrough" type="button" title="删除线" aria-label="删除线" aria-pressed="false"><svg aria-hidden="true"><use href="#i-strikeThrough"/></svg></button><button class="format-button" id="formatLinkFloat" data-format="createLink" type="button" title="插入链接" aria-label="插入链接" aria-pressed="false"><svg aria-hidden="true"><use href="#i-createLink"/></svg></button></div>
+  <dialog id="linkDialog" class="confirm-dialog" aria-labelledby="linkTitle"><form id="linkForm"><header class="dialog-header"><h2 id="linkTitle">插入链接</h2><button type="button" class="icon-button close-dialog" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header><label class="link-field">链接地址<input id="linkInput" type="text" autocomplete="off" placeholder="https://…" required></label><p id="linkError" class="muted" role="alert"></p><div class="confirm-actions"><button type="button" class="secondary close-dialog">取消</button><button type="submit" class="primary">应用链接</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="rich-text.js"></script>
+  <script src="window-layout.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

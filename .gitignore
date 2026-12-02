@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.electron-cache/
+release/
+.checks/
+.recovery/
+data/
+*.log

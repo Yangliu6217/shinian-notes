@@ -1,0 +1,62 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { NoteStore } = require('../store.cjs');
+const root = path.join(__dirname,'..','.checks',`store-${Date.now()}`);
+fs.mkdirSync(root,{recursive:true});
+const source = new NoteStore(path.join(root,'source'));
+const target = new NoteStore(path.join(root,'target'));
+try {
+  let note = source.create({title:'学习中文检索',tags:['学习'],blocks:[{type:'text',text:'认识光合作用。进度 100%_ 完成。'}]});
+  const image = source.addImage(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII=','base64'),'课堂.png');
+  note.blocks.push({id:'photo',type:'image',mediaId:image.id,caption:'叶绿体示意图'});
+  note = source.save(note);
+  assert.equal(source.list({query:'光合 作用'}).length,1);
+  assert.equal(source.list({query:'叶绿体'}).length,1);
+  assert.equal(source.list({query:'100%_'}).length,1);
+  assert.equal(source.list({query:'不存在'}).length,0);
+  assert.throws(() => source.save({...note,revision:0}), /其他窗口更新/);
+  assert.equal(source.get(note.id).blocks.length,2);
+  const backup = path.join(root,'完整备份.shinian');
+  assert.equal(source.exportBackup(backup).images,1);
+  assert.equal(target.importBackup(backup).count,1);
+  assert.equal(target.get(note.id).blocks[1].caption,'叶绿体示意图');
+  assert.deepEqual(fs.readFileSync(target.imagePath(image.id)),fs.readFileSync(source.imagePath(image.id)));
+  assert.equal(target.importBackup(backup).count,0);
+  fs.writeFileSync(path.join(root,'损坏.shinian'),'invalid');
+  assert.throws(() => target.importBackup(path.join(root,'损坏.shinian')));
+  assert.equal(target.stats().total,1);
+  source.setDeleted(note.id,true);
+  assert.equal(source.list().length,0);
+  assert.equal(source.list({view:'trash'}).length,1);
+  source.setDeleted(note.id,false);
+  assert.equal(source.list().length,1);
+  console.log('PASS: 中文及字面搜索、修改冲突、图文备份完整性、重复导入、损坏备份、删除恢复。');
+} finally {source.close();target.close();}
+const reopened = new NoteStore(path.join(root,'source'));
+assert.equal(reopened.stats().total,1);
+reopened.close();
+console.log('PASS: 重启后 SQLite 数据仍完整。');
+
+const features = new NoteStore(path.join(root,'features'));
+const restored = new NoteStore(path.join(root,'restored'));
+try {
+  const html='<ol><li><strong>强调</strong>与结构</li><li>下一项</li></ol>';
+  let one=features.create({tags:['历史标签'],blocks:[{type:'text',text:'强调与结构\n下一项',html}]});
+  const media=features.addImage(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1cAAAAASUVORK5CYII=','base64'),'共享图.png');
+  assert.equal(features.addImage(fs.readFileSync(features.imagePath(media.id)),'同图.png').id,media.id);
+  one.blocks.push({id:'shared-photo',type:'image',mediaId:media.id,caption:'共享图片'});
+  one=features.save(one);
+  const two=features.create({blocks:[{type:'image',mediaId:media.id}]});
+  assert.throws(()=>features.permanentlyDelete(one.id),/最近删除/);
+  const file=path.join(root,'富文本.shinian'); features.exportBackup(file); restored.importBackup(file);
+  assert.equal(restored.get(one.id).blocks[0].html,html);
+  features.setDeleted(one.id,true); features.setSetting('lastNote',one.id); features.permanentlyDelete(one.id);
+  assert.equal(features.getSetting('lastNote'),undefined);
+  assert.ok(fs.existsSync(features.imagePath(media.id)),'其他笔记引用的图片必须保留');
+  features.setDeleted(two.id,true); features.permanentlyDelete(two.id);
+  assert.ok(!fs.existsSync(path.join(features.mediaDirectory,media.id)));
+  assert.ok(features.listTags().includes('历史标签'));
+  assert.throws(()=>features.get(one.id),/不存在/);
+  console.log('PASS: 富文本备份往返、图片去重、彻底删除限制、共享图片保护、末次引用清理、历史标签保留。');
+} finally {features.close();restored.close();}

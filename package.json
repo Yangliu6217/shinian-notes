@@ -1,0 +1,24 @@
+{
+  "name": "shinian-notes",
+  "version": "3.0.0",
+  "private": true,
+  "description": "拾念 · 本地图文笔记",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "package": "node scripts/package.cjs",
+    "postinstall": "node node_modules/electron/install.js",
+    "check": "node checks/run.cjs",
+    "check:store": "node checks/store-check.cjs",
+    "check:desktop": "node checks/desktop-check.cjs",
+    "check:editor": "node checks/editor-check.cjs",
+    "check:package": "node checks/package-check.cjs",
+    "package:all": "node scripts/package-all.cjs",
+    "check:readability": "node checks/readability-check.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.4.5",
+    "playwright-core": "^1.63.0",
+    "rcedit": "^5.0.2"
+  }
+}

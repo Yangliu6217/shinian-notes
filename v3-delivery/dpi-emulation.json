@@ -1,0 +1,35 @@
+[
+  {
+    "requested": [
+      480,
+      720
+    ],
+    "width": 480,
+    "scale": 1.0000000298023224,
+    "layout": "wide",
+    "fits": true,
+    "overflow": false
+  },
+  {
+    "requested": [
+      1024,
+      768
+    ],
+    "width": 820,
+    "scale": 1.250000037252903,
+    "layout": "wide",
+    "fits": true,
+    "overflow": false
+  },
+  {
+    "requested": [
+      1920,
+      1080
+    ],
+    "width": 1280,
+    "scale": 1.5000000447034836,
+    "layout": "wide",
+    "fits": true,
+    "overflow": false
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "cpu": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics      ",
+  "memoryGiB": 15,
+  "os": "10.0.26200",
+  "electron": "44.4.5",
+  "node": "v24.15.0",
+  "method": "Windows Electron offscreen. Median is not estimated from a single pass. Search includes debounce and Playwright waits; first launch does not purge OS caches.",
+  "rows": [
+    {
+      "count": 100,
+      "before": {
+        "firstStart": 786,
+        "repeatedStart": 513,
+        "switchMs": 97,
+        "searchMs": 207.5,
+        "longOpen": 2037.9
+      },
+      "after": {
+        "firstStart": 483.1,
+        "repeatedStart": 459.3,
+        "switchMs": 66.4,
+        "searchMs": 125.6,
+        "longOpen": 215.8
+      }
+    },
+    {
+      "count": 1000,
+      "before": {
+        "firstStart": 523.3,
+        "repeatedStart": 518.8,
+        "switchMs": 86.1,
+        "searchMs": 237.7,
+        "longOpen": 2006.8
+      },
+      "after": {
+        "firstStart": 724.4,
+        "repeatedStart": 664.7,
+        "switchMs": 78.5,
+        "searchMs": 141,
+        "longOpen": 239.7
+      }
+    },
+    {
+      "count": 10000,
+      "before": {
+        "firstStart": 813.9,
+        "repeatedStart": 820.1,
+        "switchMs": 89,
+        "searchMs": 510.4,
+        "longOpen": 2004.3
+      },
+      "after": {
+        "firstStart": 774.6,
+        "repeatedStart": 827,
+        "switchMs": 73.8,
+        "searchMs": 252.9,
+        "longOpen": 412.5
+      }
+    }
+  ]
+}
